@@ -97,6 +97,34 @@ The token is stored as plain text in `~/.claude.json`, so never share that file.
 
 Sync runs only while Obsidian is open.
 
+### Save everything in one local file
+
+This writes your URL, token and passphrase to `~/vault-mcp-secrets.txt`, without showing them. Only your Mac user can read the file. It won't replace a file that already exists.
+
+```bash
+( umask 077; set -o noclobber; cat > ~/vault-mcp-secrets.txt <<EOF
+VAULT MCP - PRIVATE, DO NOT SHARE
+
+Server URL:        $VAULT_URL
+MCP URL:           $VAULT_URL/mcp
+VAULT_TOKEN:       $(security find-generic-password -s vault-mcp -a VAULT_TOKEN -w)
+Passphrase:        $(security find-generic-password -s vault-mcp -a PASSPHRASE -w)
+
+Cloudflare account ID:
+D1 database ID:
+KV namespace ID:
+
+R2 bucket:         obsidian-vault
+R2 S3 endpoint:
+R2 Access Key ID:
+R2 Secret Key:
+EOF
+)
+open -e ~/vault-mcp-secrets.txt
+```
+
+Fill in the empty lines, paste the two R2 keys from the Cloudflare page, and save. The file is plain text, so keep it in your home folder: not in the vault, this repo, Desktop, Documents or any synced folder.
+
 ## 7. Check that it works
 
 1. In a new Claude Code session: "Create a note `00 Inbox/Test.md` in the vault that says hello."

@@ -12,7 +12,7 @@ Clone it to ~/vault-mcp-setup, then read README.md and src/index.ts before runni
 
 RULES
 - Everything goes in MY Cloudflare account. Show me the account name from `npx wrangler whoami` and wait for my OK before creating anything.
-- Never print, read aloud, screenshot or write down a token, passphrase or key. Create secrets straight into the Mac Keychain and pipe them from there, as in the README. Never run a command that shows a secret's value.
+- Never print or screenshot a token, passphrase or key, and never run a command that shows one. Create secrets straight into the Mac Keychain and pipe them from there, as in the README. The only other place to save them is ~/vault-mcp-secrets.txt (step 7). Once it has secrets in it, never read that file back, and never copy it into the vault, the repo or a synced folder.
 - I do these myself; open the right page, tell me what to click, and wait: signing in, 2FA, CAPTCHAs, payment details, accepting terms, approving access, and anything that shows or needs a secret.
 - Check whether something exists before creating it (bucket, database, KV namespace, Worker, Keychain entries, `vault` MCP server, ~/knowledge, my Claude rules and settings). If it does, ask me. Never overwrite or delete my files.
 - Shell variables don't carry over between your commands, so set VAULT_URL again in each command that uses it.
@@ -39,6 +39,7 @@ Run README step 5. If ~/.claude/rules/knowledge.md already exists, show me what 
 
 STEP 7: R2 key for Obsidian (Chrome, then me)
 In the Cloudflare dashboard, go to R2 > Manage API tokens and fill in the form: name `obsidian-vault`, permission Object Read & Write, only the bucket `obsidian-vault`. Stop before the final Create button. I click it, because the next page shows the keys. Don't read or screenshot that page. Tell me to keep it open until step 8 is done.
+Then save everything in one local file: run the "Save everything in one local file" command from README step 6. If ~/vault-mcp-secrets.txt already exists, ask me first. Fill in the account ID, D1 ID, KV ID and S3 endpoint by replacing those lines without displaying the file. Do this before opening it for me. Then open it in TextEdit so I can paste the two R2 keys and save. Check that its permissions are 600.
 
 STEP 8: Obsidian (me, with your help)
 Chrome can't control Obsidian, so guide me one action at a time:
@@ -57,5 +58,5 @@ STEP 10: Extras (ask me about each one)
 - Automatic daily notes: only if I use the claude-mem plugin. Follow README step 9 and keep all my existing hooks and settings.
 
 FINISH
-Give me a short summary: my server URL, what works, what was skipped, and where each secret is stored (location only, never the value). Remind me to close the R2 key page and to restart Claude Code so the vault tools load.
+Give me a short summary: my server URL, what works, what was skipped, and where each secret is stored (location only, never the value), including ~/vault-mcp-secrets.txt. Remind me to close the R2 key page and to restart Claude Code so the vault tools load.
 ```
