@@ -52,7 +52,13 @@ curl "$VAULT_URL/health"
 
 ## 4. Create the vault and upload it
 
-Already have a vault? Skip the first two commands and use its folder in place of `~/knowledge` everywhere below.
+Keep the vault folder directly in your home folder: `~/knowledge`, which is `/Users/<your-name>/knowledge`. Don't put it in Desktop, Documents or iCloud Drive (two sync systems on one folder cause conflicts), and not in `/`, which macOS locks.
+
+Already have a vault somewhere else? **Copy** it, don't move it (moving it out of iCloud deletes it on your other devices). Do this only if `~/knowledge` doesn't exist yet, then skip the `mkdir` line below:
+
+```bash
+[ -e ~/knowledge ] && echo "~/knowledge already exists, stop" || ditto "/path/to/your/vault" ~/knowledge
+```
 
 ```bash
 mkdir -p ~/knowledge/{"00 Inbox","01 Projects","02 Infrastructure","03 Runbooks","04 Decisions","05 Clients & People","06 Reference","07 Daily Notes"}

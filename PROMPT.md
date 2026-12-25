@@ -20,7 +20,7 @@ RULES
 
 STEP 1: Check this Mac
 Confirm this is a Mac with Node 22 or newer, npm, git, Python 3, Google Chrome and Obsidian. If something is missing, tell me what you'd install and ask first. Load the Claude in Chrome tools and check that the browser is connected. If it isn't, tell me how to connect it.
-Ask me one question: do I already have an Obsidian vault to use? If yes, get its folder path and use it in place of ~/knowledge everywhere, including in hooks/mem-to-vault.py and claude-rules/knowledge.md. If no, use ~/knowledge.
+Ask me one question: do I already have an Obsidian vault to use? The vault must be a folder named `knowledge` directly in my home folder: ~/knowledge (/Users/<my-name>/knowledge). Never put it in Desktop, Documents, iCloud Drive or the disk root /. If I have a vault somewhere else, copy it to ~/knowledge as in README step 4 and leave the original untouched. If ~/knowledge already exists, ask me first.
 
 STEP 2: Cloudflare account (Chrome)
 Open https://dash.cloudflare.com in a new tab and wait for me to sign in or sign up. Then open R2 in the dashboard. If it isn't enabled, stop and let me enable it, because it may ask for a payment method.
@@ -43,7 +43,7 @@ Then save everything in one local file: run the "Save everything in one local fi
 
 STEP 8: Obsidian (me, with your help)
 Chrome can't control Obsidian, so guide me one action at a time:
-- Open the vault folder in Obsidian, using "Open folder as vault".
+- Open ~/knowledge in Obsidian (not the old vault folder, if I had one), using "Open folder as vault".
 - Turn on community plugins, then install and enable Remotely Save. You can run: open "obsidian://show-plugin?id=remotely-save"
 - Give me the settings from the table in README step 6, with my real endpoint filled in. I paste the two keys myself. The encryption password stays empty.
 - I press "Check" in the plugin, then run the first sync.
