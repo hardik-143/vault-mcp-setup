@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vault-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "r2_buckets": [{ "binding": "VAULT", "bucket_name": "obsidian-vault" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "vault-index", "database_id": "PUT_D1_ID_HERE" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "PUT_KV_ID_HERE" }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "observability": { "enabled": true }
+}
